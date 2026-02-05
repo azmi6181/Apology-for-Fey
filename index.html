@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>something</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins", sans-serif;}
+    body{min-height:100vh;background:#ffd6ea;overflow:hidden;}
+
+    .slide{width:100%;min-height:100vh;display:none;align-items:center;justify-content:center;position:relative;text-align:center;}
+    .slide.active{ display:flex; }
+
+    #slide2, #slide3{background:url("bg-pink.png") no-repeat center center;background-size:cover;}
+
+    .envelope-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;cursor:pointer;animation: pop 1s ease;z-index:2;}
+
+    .envelope{width:180px;height:130px;background:#fff;border-radius:10px;position:relative;box-shadow:0 10px 25px rgba(0,0,0,.2);}
+    .envelope::before{content:"";position:absolute;inset:0;background:#ffd6ea;clip-path:polygon(0 0,100% 0,50% 55%);border-radius:10px;}
+
+    .love{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);font-size:48px;color:#ff2f92;animation:pulse 1.5s infinite;}
+
+    @keyframes pulse{
+      0%{transform:translate(-50%,-50%) scale(1);}
+      50%{transform:translate(-50%,-50%) scale(1.15);}
+      100%{transform:translate(-50%,-50%) scale(1);}
+    }
+
+    .hint{font-size:16px;color:#d63384;animation:blink 1.5s infinite;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+    .float-item{position:absolute;font-size:150px;animation: float 9s infinite ease-in-out;opacity:.7;}
+    .float-item:nth-child(1){left:10%;bottom:-40px;}
+    .float-item:nth-child(2){left:25%;bottom:-60px;}
+    .float-item:nth-child(3){left:50%;bottom:-50px;}
+    .float-item:nth-child(4){left:70%;bottom:-70px;}
+    .float-item:nth-child(5){left:85%;bottom:-55px;}
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-120px);}
+      100%{transform:translateY(0);}
+    }
+
+    .card{background:rgba(255,240,247,.9);padding:30px 25px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(255,105,180,.3);max-width:340px;width:90%;}
+    h1{font-family:"Pacifico", cursive;color:#ff4fa3;font-size:48px;}
+    .name{font-family:"Pacifico", cursive;color:#ff2f92;font-size:70px;margin-bottom:12px;}
+    .card p{color:#d63384;font-size:16px;margin-bottom:15px;}
+    footer{font-size:12px;color:#ff7abf;margin-top:10px;}
+
+    .next-btn{margin-top:15px;padding:8px 18px;border:none;border-radius:20px;background:#ff4fa3;color:white;cursor:pointer;font-size:14px;}
+
+    .container{display:flex;width:90%;max-width:900px;background:rgba(255,255,255,.8);border-radius:25px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.15);}
+    .foto{width:40%;min-height:320px;}
+    .foto img{width:100%;height:100%;object-fit:cover;}
+
+    .teks{width:60%;padding:25px;color:#ff2f92;display:flex;flex-direction:column;align-items:center;text-align:center;}
+    .judul{font-size:34px;font-weight:bold;margin-bottom:15px;color:#ff2f92;}
+
+    #typing{font-weight:600;line-height:1.8;white-space:pre-line;color:#d63384;}
+  </style>
+</head>
+
+<body>
+
+<audio id="bgMusic">
+  <source src="its you.mp3" type="audio/mp3">
+</audio>
+
+<div class="slide active" id="slide1">
+  <div class="envelope-wrap" onclick="openLetter()">
+    <div class="envelope"><div class="love">💗</div></div>
+    <div class="hint">Klik surat ini 💌</div>
+  </div>
+</div>
+
+<div class="slide" id="slide2">
+  <div class="float-item">🎈</div>
+  <div class="float-item">🎀</div>
+  <div class="float-item">🎈</div>
+  <div class="float-item">🕊️</div>
+  <div class="float-item">🎉</div>
+
+  <div class="card">
+    <h1>Halloo feyyyy</h1>
+    <div class="name">Cantikkk</div>
+    <p>Ini sebagai permintaan maaf azmi karena kemarin bikin kamu kesel. 💕</p>
+    <footer>💖From Azmi💖</footer>
+    <button class="next-btn" onclick="goSlide3()">Lanjut 💌</button>
+  </div>
+</div>
+
+<div class="slide" id="slide3">
+  <div class="container">
+    <div class="foto"><img src="si cantikk.jpg"></div>
+
+    <div class="teks">
+      <div class="judul">🎀Fey 💖</div>
+      <div id="typing"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+function openLetter(){
+  document.getElementById("slide1").classList.remove("active");
+  document.getElementById("slide2").classList.add("active");
+
+  const music=document.getElementById("bgMusic");
+  if(music.paused){music.play();}
+
+  music.addEventListener("ended",()=>{
+    music.currentTime=0;
+    music.play();
+  });
+}
+
+function goSlide3(){
+  document.getElementById("slide2").classList.remove("active");
+  document.getElementById("slide3").classList.add("active");
+  startTyping();
+}
+
+const text = `Seneng banget bisa kenal kamu dari Roblox 🎮✨, 
+dan tahun ini rasanya makin akrab sama Fey 🥺💖. 
+Kita juga udah sering mabar  🕹️🎉, 
+dan itu jadi hal yang seru banget buat azmi 😆🫶 
+
+azmi juga mau minta maaf ya kalau kemarin sempat bikin kamu kesel 😔💔 karena nggak ngasih kabar. 
+Kalau misalnya azmi ada salah, kasih tahu azmi langsung yaa 🥺👉👈, 
+jangan silent treatment… biar azmi bisa ngerti dan belajar jadi lebih baik buat kamu 💗🌸
+
+Kalau kamu lagi ada masalah atau ada sesuatu yang kamu rasain, coba cerita ya 🫂💞. 
+Coba lebih terbuka, azmi pasti dengerin kamu kok 👂🥰, 
+azmi bakal ada buat kamu 🤍✨ 
+
+Terima kasih ya udah jadi temen yang seru dan baik 🥹🎀🎮🫶 
+Semoga tahun ini bawa banyak cerita indah buat kita berdua 🌸💐💫💖
+
+💌🌸Azmi✨💞`;
+
+let index=0;
+let started=false;
+
+function startTyping(){
+  if(started)return;
+  started=true;
+  const el=document.getElementById("typing");
+
+  function typeEffect(){
+    if(index<text.length){
+      el.innerHTML+=text.charAt(index);
+      index++;
+      setTimeout(typeEffect,40);
+    }
+  }
+  typeEffect();
+}
+
+</script>
+
+</body>
+</html>
